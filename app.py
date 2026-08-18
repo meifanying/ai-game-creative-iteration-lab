@@ -522,11 +522,43 @@ st.markdown(
     div[data-testid="stRadio"] label { min-height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.13);background:#111315;display:inline-flex;align-items:center; }
     @keyframes coreBreathe { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-51.5%) scale(1.025)} }
     @media(max-width:760px) { .core-stage{height:700px}.core-orbit{top:38%}.ai-core{top:38%}.core-line{display:none}.core-stage:hover .core-orbit{width:330px;height:330px}
-      .core-node{opacity:1;pointer-events:auto;transform:none;width:150px}.core-node.n1{left:3%;top:61%}.core-node.n2{right:3%;top:61%}.core-node.n3{bottom:2%;left:calc(50% - 75px)}
-       .core-copy{bottom:205px}.core-copy h1{font-size:30px!important}.core-copy small{display:none}.core-stage:hover .core-copy{opacity:1}.inner-nav{gap:10px;overflow-x:auto;margin-bottom:28px}.inner-nav a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
-       div[data-testid="stTabs"] [data-baseweb="tab-list"]{overflow-x:auto;scroll-snap-type:x mandatory;padding:5px;scrollbar-width:none}
-       div[data-testid="stTabs"] [data-baseweb="tab-list"]::-webkit-scrollbar{display:none}
-       div[data-testid="stTabs"] button[role="tab"]{flex:0 0 auto;scroll-snap-align:start;padding:10px 14px} }
+       .core-node{opacity:1;pointer-events:auto;transform:none;width:150px}.core-node.n1{left:3%;top:61%}.core-node.n2{right:3%;top:61%}.core-node.n3{bottom:2%;left:calc(50% - 75px)}
+        .core-copy{bottom:205px}.core-copy h1{font-size:30px!important}.core-copy small{display:none}.core-stage:hover .core-copy{opacity:1}.inner-nav{gap:10px;overflow-x:auto;margin-bottom:28px}.inner-nav a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+        div[data-testid="stTabs"] [data-baseweb="tab-list"]{overflow-x:auto;scroll-snap-type:x mandatory;padding:5px;scrollbar-width:none}
+        div[data-testid="stTabs"] [data-baseweb="tab-list"]::-webkit-scrollbar{display:none}
+        div[data-testid="stTabs"] button[role="tab"]{flex:0 0 auto;scroll-snap-align:start;padding:10px 14px} }
+
+    /* Cloud-safe text contrast: BaseWeb widgets do not consistently inherit .stApp color. */
+    :root { --text:#FFFFFF; --muted:#AEB8C4; --faint:#AEB8C4; }
+    .stApp, .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stCaptionContainer"] { color:#E8EDF3; }
+    .stApp h1,.stApp h2,.stApp h3,.stApp h4,.stApp [data-testid="stHeading"] { color:#FFFFFF!important; }
+    .stApp p,.stApp li,.stApp [data-testid="stCaptionContainer"],.stApp [data-testid="stWidgetLabel"] p { color:#E8EDF3; }
+    .page-purpose,.subtitle,.hero-subtitle,.creative-hero p,.hook-card p,.shot-card p,.shot-meta,
+    .risk-card,.conclusion-card .proof,.workflow-step .output,.signal-copy,.project-strip .meta,
+    .node-en,.node-help,.core-copy p,.core-copy small,.signal-label,.project-strip .id,.gen-step,
+    .process-item .step,.process-item .meta,.workflow-step .output { color:#AEB8C4!important; }
+
+    /* Inputs, selects and text areas (including number inputs) */
+    div[data-baseweb="input"] input,div[data-baseweb="textarea"] textarea,
+    div[data-baseweb="select"] input,div[data-baseweb="select"] div[role="combobox"],
+    div[data-baseweb="select"] span { color:#E8EDF3!important;-webkit-text-fill-color:#E8EDF3!important; }
+    div[data-baseweb="input"] input::placeholder,div[data-baseweb="textarea"] textarea::placeholder { color:#AEB8C4!important;opacity:1!important; }
+    div[data-baseweb="popover"] li,div[data-baseweb="menu"] li,div[role="listbox"] li,
+    div[role="option"],div[role="option"] * { color:#E8EDF3!important; }
+    [data-testid="stWidgetLabel"] label,[data-testid="stWidgetLabel"] p,
+    [data-testid="stRadio"] label,[data-testid="stCheckbox"] label { color:#E8EDF3!important; }
+
+    /* Controls and data views */
+    .stButton>button:not([data-testid*="primary"]),.stFormSubmitButton>button:not([data-testid*="primary"]),
+    button[kind="secondary"] { color:#E8EDF3!important; }
+    div[data-testid="stTabs"] button[role="tab"] { color:#E8EDF3!important; }
+    div[data-testid="stTabs"] button[aria-selected="true"] { color:#090A0B!important; }
+    div[data-testid="stMetricLabel"],div[data-testid="stMetricLabel"] *,
+    div[data-testid="stMetricValue"],div[data-testid="stMetricValue"] * { color:#E8EDF3!important; }
+    div[data-testid="stDataFrame"],div[data-testid="stDataFrame"] * { color:#E8EDF3; }
+    div[data-testid="stAlert"] *,div[data-testid="stExpander"] summary,div[data-testid="stExpander"] summary * { color:#E8EDF3!important; }
+    .inner-nav a:not(.brand),.shot-id { color:#AEB8C4!important; }
+    .cta-chip,.cta-chip *,button[kind="primary"],button[kind="primary"] * { color:#08090A!important; }
     </style>
     """,
     unsafe_allow_html=True,
