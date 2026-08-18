@@ -1,0 +1,33 @@
+{
+  "control_id": "Creative B",
+  "variant_id": "Creative D",
+  "current_baseline_id": "Creative B",
+  "source_creative_id": "Creative B",
+  "traffic_split": "50% / 50%",
+  "markets": [
+    "法国",
+    "德国"
+  ],
+  "platforms": [
+    "Reddit",
+    "X / Twitter"
+  ],
+  "performance": [
+    {
+      "creative_id": "Creative B",
+      "impressions": 4111,
+      "clicks": 1233,
+      "installs": 213,
+      "spend": 12.0
+    },
+    {
+      "creative_id": "Creative D",
+      "impressions": 4200,
+      "clicks": 1422,
+      "installs": 432,
+      "spend": 1334.0
+    }
+  ],
+  "outcome": "control_kept",
+  "next_variant_id": "Creative D"
+}
